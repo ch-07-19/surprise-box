@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>선물 상자가 도착했습니다</title>
+<meta property="og:title" content="선물이 도착했습니다"><meta property="og:description" content="상자를 눌러서 열어보세요">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2036ff;--pink:#ff2f7e;--yel:#ffe500;--ink:#16104a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.5 Jua,"Apple SD Gothic Neo",sans-serif;overflow:hidden;transition:background .15s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body.on{background:var(--yel);color:var(--ink)}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+svg{display:block}text{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;text-anchor:middle}
+.on .pre,body:not(.on) .post{display:none!important}
+.rays{position:fixed;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#ffffff14 0 10deg,#0000 10deg 20deg);animation:turn 60s linear infinite}
+.on .rays{background:repeating-conic-gradient(#ff2f7e 0 10deg,#ffe500 10deg 20deg);animation-duration:14s}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,20px);padding:64px 16px}
+h1{font:400 clamp(32px,9vw,52px)/1.1 "Black Han Sans","Apple SD Gothic Neo",sans-serif;margin:0;text-align:center}
+p{margin:0;text-align:center}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="rays"></div>
+<style>
+.mq{position:fixed;left:0;right:0;height:46px;background:var(--ink);color:var(--yel);font:400 26px/46px "Black Han Sans",sans-serif;overflow:hidden;white-space:nowrap;z-index:3}
+.mq.t{top:0}.mq.b{bottom:0;background:var(--blue);color:#fff}
+.mq span{display:inline-block;animation:slide 9s linear infinite}.mq.b span{animation-direction:reverse}
+@keyframes slide{to{transform:translateX(-50%)}}
+.title{width:min(94vw,52vh,620px);overflow:visible;z-index:2}
+.title g{transform-box:fill-box;transform-origin:center}
+.on .l1{animation:stamp .35s .35s backwards,sway 1s .8s ease-in-out infinite alternate}
+.on .l2{animation:boom .6s cubic-bezier(.2,1.8,.4,1) backwards,beat .46s .7s ease-in-out infinite alternate}
+.on .l3{animation:stamp .35s .75s backwards,sway 1s 1.2s ease-in-out infinite alternate-reverse}
+@keyframes boom{from{transform:translateY(160px) scale(0) rotate(-40deg)}}
+@keyframes stamp{from{transform:scale(4);opacity:0}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes beat{from{transform:scale(.96) rotate(-2deg)}to{transform:scale(1.06) rotate(2deg)}}
+.gift{border:0;background:none;padding:0;width:min(78vw,46vh,400px);border-radius:24px}
+.gift svg{width:100%;overflow:visible}
+body:not(.on) .gift{animation:hop 1.5s ease-in-out infinite}
+body.shake .gift{animation:shake .09s linear infinite alternate}
+@keyframes hop{0%,60%,100%{transform:none}70%{transform:translateY(-16px) rotate(-3deg)}80%{transform:rotate(3deg)}90%{transform:translateY(-6px)}}
+@keyframes shake{from{transform:translateX(-9px) rotate(-5deg) scale(1.05)}to{transform:translateX(9px) rotate(5deg) scale(1.1)}}
+.on .gift{width:min(38vw,20vh,190px)}
+.lid{transform-box:fill-box;transform-origin:center}
+.on .lid{transform:translate(60px,-900px) rotate(500deg);opacity:0;transition:transform .9s ease-out,opacity .2s .7s}
+.in{opacity:0}.on .in{opacity:1}
+</style>
+<div class="mq t post" aria-hidden="true"><span id="m1"></span></div>
+<main>
+<h1 class="pre">선물이 도착했습니다</h1>
+<svg class="title post" viewBox="0 0 400 362" role="img" aria-label="축하합니다 축하합니다 대학 합격 당신은 이제 대학교 1학년">
+<g class="l1"><text x="200" y="34" font-size="41" fill="#16104a" stroke="#fff" stroke-width="11" stroke-linejoin="round" paint-order="stroke">축하합니다 축하합니다</text></g>
+<g transform="translate(0 52)"><g class="l2"><g font-size="180" stroke-linejoin="round" paint-order="stroke"><text x="206" y="224" fill="#16104a" stroke="#16104a" stroke-width="30">합격</text><text x="200" y="215" fill="#2036ff" stroke="#fff" stroke-width="20">합격</text></g></g>
+<g class="l3"><path d="M18 250h364l-14 27 14 27H18l14-27z" fill="#16104a"/><text x="200" y="288" font-size="31" fill="#ffe500">당신은 이제 대학교 1학년</text></g></g>
+<g class="l1"><rect x="138" y="52" width="124" height="52" rx="26" fill="#ff2f7e" stroke="#fff" stroke-width="6"/><text x="200" y="93" font-size="42" fill="#fff">대학</text></g>
+</svg>
+<button class="gift" id="gift" aria-label="선물 상자 열기">
+<svg viewBox="0 0 300 290">
+<ellipse cx="150" cy="276" rx="132" ry="13" fill="#16104a" opacity=".35"/>
+<path class="in" d="M34 128h232l-14 22H48z" fill="#8d0d45"/>
+<path d="M36 130h228v134q0 10-10 10H46q-10 0-10-10z" fill="#ff2f7e"/>
+<path d="M200 130h64v134q0 10-10 10h-54z" fill="#d81662"/>
+<path d="M126 130h48v144h-48z" fill="#ffe500"/><path d="M162 130h12v144h-12z" fill="#eab800"/>
+<g fill="#ff86b4"><circle cx="66" cy="176" r="9"/><circle cx="98" cy="222" r="9"/><circle cx="62" cy="246" r="6"/><circle cx="212" cy="168" r="7"/><circle cx="238" cy="222" r="9"/></g>
+<g class="lid">
+<path d="M150 80C120 18 52 8 50 44s56 40 100 38z" fill="#ffe500"/><path d="M150 80C180 18 248 8 250 44s-56 40-100 38z" fill="#ffd000"/>
+<path d="M140 74C116 44 76 34 74 48s34 26 66 26zM160 74c24-30 64-40 66-26s-34 26-66 26z" fill="#c99500"/>
+<rect x="22" y="84" width="256" height="50" rx="9" fill="#ff5c9a"/><path d="M200 84h69q9 0 9 9v32q0 9-9 9h-69z" fill="#e8266f"/><path d="M22 122h256v3q0 9-9 9H31q-9 0-9-9z" fill="#b90f51"/>
+<path d="M122 84h56v50h-56z" fill="#ffe500"/><path d="M165 84h13v50h-13z" fill="#eab800"/>
+<rect x="130" y="60" width="40" height="32" rx="11" fill="#ffe500"/><path d="M156 60h3q11 0 11 11v10q0 11-11 11h-3z" fill="#eab800"/>
+</g></svg></button>
+<p class="pre" style="font-size:21px">상자를 눌러서 열어보세요<br><span style="font-size:16px">소리 켜면 더 시끄러움</span></p>
+<style>
+.ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;z-index:2}
+.ctl button{min-height:48px;border:3px solid var(--ink);border-radius:14px;padding:4px 12px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.ctl button:active{transform:translateY(5px);box-shadow:none}
+.ctl #more{background:var(--blue);color:#fff;font:400 24px "Black Han Sans",sans-serif;padding-inline:16px}
+#say{z-index:2;background:#fff;color:var(--ink);border-radius:12px;padding:5px 16px;font-size:18px}
+</style>
+<p class="post" id="say" aria-live="polite"></p>
+<div class="ctl post"><button id="more">합격 더!!!</button><button id="snd">소리 끄기</button><button id="again">다시 포장</button></div>
+</main>
+<canvas id="c"></canvas>
+<div class="mq b post" aria-hidden="true"><span id="m2"></span></div>
+<script>{
+const $=i=>document.getElementById(i),B=document.body,cv=$('c'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('m1').textContent='합격합격합격합격 축하합니다 축하합니다 '.repeat(8);
+$('m2').textContent='당신은 이제 대학교 1학년 대학 합격 합격합격합격 '.repeat(8);
+const R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.random()*a.length|0],COL=['#ff2f7e','#2036ff','#ffe500','#ffffff','#00c2ff','#ff7a00'];
+let W,H,D,ps=[],sp=[],sheets=[],raf=0,n=0,timers=[],busy=false;
+const size=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D};
+size();addEventListener('resize',size);
+const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';f(x);c.w=w;c.h=h;return c};
+const sprites=()=>{
+ sp=['합격','합격!!','합격합격','축 합격','대학생','새내기'].flatMap(t=>[['#ff2f7e','#fff'],['#2036ff','#fff'],['#ffe500','#16104a']].map(([a,b])=>mk(t.length*42+30,66,x=>{x.font='44px "Black Han Sans",sans-serif';x.lineWidth=10;x.strokeStyle=b;x.strokeText(t,t.length*21+15,35);x.fillStyle=a;x.fillText(t,t.length*21+15,35)})));
+ sheets=['수능','야자','모의고사','내신','0교시'].map(t=>mk(74,94,x=>{x.fillStyle='#fff';x.fillRect(2,2,70,90);x.strokeStyle='#16104a';x.lineWidth=2;x.strokeRect(2,2,70,90);x.fillStyle='#16104a';x.font=(t.length>3?16:22)+'px "Black Han Sans",sans-serif';x.fillText(t,37,24);x.globalAlpha=.25;for(let i=0;i<4;i++)x.fillRect(12,42+i*10,50-i%2*14,3);x.globalAlpha=1;x.strokeStyle='#ff2f7e';x.lineWidth=5;x.beginPath();x.moveTo(12,14);x.lineTo(62,80);x.moveTo(62,14);x.lineTo(12,80);x.stroke()}))};
+const add=(x,y,k,s,up=0)=>{const a=R(0,6.28),v=R(.25,1)*s;ps.push({x,y,k,vx:Math.cos(a)*v,vy:Math.sin(a)*v-up,r:R(-.5,.5),vr:R(-.07,.07),c:P(COL),w:R(7,14),h:R(9,20),t:R(0,6),i:k==1?P(sp):k==2?P(sheets):0,z:k==1?R(.5,1.15):R(.6,1)})};
+const burst=(x,y,m=1)=>{for(let i=0;i<46*m;i++)add(x,y,0,15,7);for(let i=0;i<7*m;i++)add(x,y,1,11,8);for(let i=0;i<2*m;i++)add(x,y,2,10,8);
+ if(ps.length>420)ps.splice(0,ps.length-420);
+ if(calm){for(let i=0;i<24;i++)step(1);draw()}else if(!raf){last=0;raf=requestAnimationFrame(loop)}};
+const step=d=>{for(const p of ps){p.vy+=.3*d;const f=Math.pow(.985,d);p.vx*=f;p.vy*=f;if(p.vy>5)p.vy=5;p.x+=p.vx*d;p.y+=p.vy*d;p.r+=p.vr*d;p.t+=.15*d}ps=ps.filter(p=>p.y<H+90)};
+const draw=()=>{g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);for(const p of ps){g.save();g.translate(p.x,p.y);g.rotate(p.r);if(p.k){g.scale(p.z,p.z);g.drawImage(p.i,-p.i.w/2,-p.i.h/2,p.i.w,p.i.h)}else{g.scale(1,Math.cos(p.t));g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h)}g.restore()}};
+let last=0;const loop=t=>{step(last?Math.min((t-last)/16.7,3):1);last=t;draw();raf=ps.length?requestAnimationFrame(loop):0};
+
+// 소리: 전부 즉석 합성
+let ac,out,on=true,beat=0,next=0,tick=0;
+const hz=m=>440*2**((m-69)/12);
+const tone=(m,t,l,v,ty='square')=>{const o=ac.createOscillator(),a=ac.createGain();o.type=ty;o.frequency.value=hz(m);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(a).connect(out);o.start(t);o.stop(t+l)};
+const slide=(a,b,t,l,v,ty='sine')=>{const o=ac.createOscillator(),q=ac.createGain();o.type=ty;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+l);q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(q).connect(out);o.start(t);o.stop(t+l)};
+const noise=(t,l,v)=>{const b=ac.createBuffer(1,ac.sampleRate*l|0,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;const s=ac.createBufferSource(),a=ac.createGain();a.gain.value=v;s.buffer=b;s.connect(a).connect(out);s.start(t)};
+const start=()=>{try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();out=ac.createGain();out.connect(ac.destination);out.gain.value=on?.5:0}ac.resume()?.catch?.(()=>{})}catch(e){ac=null}};
+const LEAD=[79,0,76,79,84,0,79,0,81,0,77,81,84,84,0,0,83,0,79,83,86,0,83,0,84,79,84,88,91,0,0,0],BASS=[48,53,55,48];
+const music=()=>{if(!ac||ac.state!='running')return;if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+.25){const i=beat%32,r=BASS[i>>3];if(LEAD[i])tone(LEAD[i],next,.16,.12);if(i%4==0)slide(150,45,next,.16,.7);else if(i%4==2){noise(next,.09,.25);[12,16,19].forEach(k=>tone(r+k,next,.1,.05,'sawtooth'))}if(i%2==0)tone(r-12+(i%4?12:0),next,.16,.2,'triangle');beat++;next+=.115}};
+const pop=()=>{if(!ac)return;const t=ac.currentTime;slide(300,R(900,1500),t,.12,.3);noise(t,.15,.2)};
+
+const L=[[1,'대학 합격을 축하합니다'],[5,'아직 합격이 부족합니다'],[10,'10합격 달성: 옆방에 들림'],[20,'20합격 달성: 온 동네에 들림'],[35,'35합격 달성: 담임쌤께 들림'],[50,'50합격 달성: 총장님께 들림'],[75,'75합격 달성: 손가락도 합격'],[100,'100합격 달성: 당신은 합격의 신'],[200,'200합격: 이제 입학하러 가세요']];
+const shout=(x,y)=>{n++;const l=L.filter(a=>a[0]<=n).pop(),hit=l[0]==n&&n>5;$('say').textContent=l[1]+' ('+n+'회)';burst(x,y,hit?3:1);pop();if(hit&&ac){const t=ac.currentTime;[72,76,79,84].forEach((m,i)=>tone(m,t+i*.07,.3,.2))}};
+const open=async()=>{if(busy||B.classList.contains('on'))return;busy=true;start();B.classList.add('shake');
+ if(ac)for(let i=0;i<12;i++)noise(ac.currentTime+i*.075,.05,.08+i*.025);
+ try{await Promise.race([document.fonts.load('44px "Black Han Sans"','합격축대학생새내기수능야자모의고사신교시'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+ await new Promise(r=>setTimeout(r,calm?0:900));
+ sprites();B.classList.remove('shake');B.classList.add('on');busy=false;n=0;$('gift').setAttribute('aria-label','합격 더 터뜨리기');
+ if(ac){const t=ac.currentTime;slide(180,1600,t,.25,.6);noise(t,.6,.6);beat=0;next=t+.45;tick=setInterval(music,60)}
+ shout(W/2,H*.6);
+ if(!calm){[250,600,1000,1500].forEach((d,i)=>timers.push(setTimeout(()=>burst(i%2?W*.1:W*.9,H*.75,1.4),d)));
+ timers.push(setInterval(()=>{if(!document.hidden)burst(R(.1,.9)*W,R(.15,.5)*H,.5)},900))}};
+const close=()=>{clearInterval(tick);timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];ps=[];g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);B.classList.remove('on');$('gift').setAttribute('aria-label','선물 상자 열기')};
+$('gift').addEventListener('click',e=>{if(!B.classList.contains('on')){e.stopPropagation();open()}});
+$('more').addEventListener('click',e=>{e.stopPropagation();shout(R(.2,.8)*W,R(.3,.6)*H)});
+$('again').addEventListener('click',e=>{e.stopPropagation();close()});
+$('snd').addEventListener('click',e=>{e.stopPropagation();on=!on;if(on)start();if(out)out.gain.value=on?.5:0;$('snd').textContent=on?'소리 끄기':'소리 켜기'});
+document.addEventListener('click',e=>{if(B.classList.contains('on'))shout(e.clientX||W/2,e.clientY||H/2)});
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+}</script></body></html>
